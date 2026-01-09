@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-gradient-to-br from-tourism-50 to-blue-50;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-2;
+  }
+
+  .btn-primary {
+    @apply bg-tourism-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-tourism-700 transition-colors duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-tourism-600 px-6 py-3 rounded-lg font-semibold hover:bg-tourism-50 transition-colors duration-200 border-2 border-tourism-600;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-tourism-500 focus:outline-none transition-colors duration-200;
+  }
+}
