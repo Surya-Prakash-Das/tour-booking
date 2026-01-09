@@ -1,13 +1,29 @@
+import { useState } from 'react';
 import { X, Star, Clock, Users, MapPin, Calendar, Check } from 'lucide-react';
 import { Tour } from '../types/tour';
 
 interface TourModalProps {
   tour: Tour | null;
   onClose: () => void;
+  onBookNow: (tour: Tour) => void;
 }
 
-export const TourModal = ({ tour, onClose }: TourModalProps) => {
+export const TourModal = ({ tour, onClose, onBookNow }: TourModalProps) => {
+  const [addedToWishlist, setAddedToWishlist] = useState(false);
+
   if (!tour) return null;
+
+  const handleAddToWishlist = () => {
+    const wishlist = JSON.parse(localStorage.getItem('tour-wishlist') || '[]');
+    const isAlreadyInWishlist = wishlist.some((item: Tour) => item.id === tour.id);
+
+    if (!isAlreadyInWishlist) {
+      wishlist.push(tour);
+      localStorage.setItem('tour-wishlist', JSON.stringify(wishlist));
+      setAddedToWishlist(true);
+      setTimeout(() => setAddedToWishlist(false), 2000);
+    }
+  };
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 overflow-y-auto">
@@ -132,11 +148,21 @@ export const TourModal = ({ tour, onClose }: TourModalProps) => {
           </div>
 
           <div className="flex gap-4">
-            <button className="flex-1 bg-tourism-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-tourism-700 transition-colors shadow-lg">
+            <button
+              onClick={() => onBookNow(tour)}
+              className="flex-1 bg-tourism-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-tourism-700 transition-colors shadow-lg"
+            >
               Book This Tour - ${tour.price}
             </button>
-            <button className="px-8 border-2 border-tourism-600 text-tourism-600 py-4 rounded-xl font-bold hover:bg-tourism-50 transition-colors">
-              Add to Wishlist
+            <button
+              onClick={handleAddToWishlist}
+              className={`px-8 border-2 py-4 rounded-xl font-bold transition-colors ${
+                addedToWishlist
+                  ? 'bg-green-100 border-green-600 text-green-600'
+                  : 'border-tourism-600 text-tourism-600 hover:bg-tourism-50'
+              }`}
+            >
+              {addedToWishlist ? 'Added!' : 'Add to Wishlist'}
             </button>
           </div>
         </div>
